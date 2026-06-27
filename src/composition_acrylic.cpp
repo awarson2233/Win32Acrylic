@@ -158,6 +158,7 @@ ComPtr<ICompositionSurfaceBrush> CreateNoiseBrush(
 
     ThrowIfFailed(surfaceBrush->put_HorizontalAlignmentRatio(0.0f));
     ThrowIfFailed(surfaceBrush->put_VerticalAlignmentRatio(0.0f));
+    ThrowIfFailed(surfaceBrush->put_Stretch(ABI::Windows::UI::Composition::CompositionStretch_None));
     return surfaceBrush;
 }
 
@@ -261,7 +262,7 @@ ComPtr<ICompositionBrush> CreateLegacyAcrylicEffectBrush(
 
     auto exclusionColorEffect = Make<ColorSourceEffect>();
     exclusionColorEffect->put_Name(HStringReference(L"ExclusionColor").Get());
-    exclusionColorEffect->SetColor({1.0f, 1.0f, 1.0f, 0.1f});
+    exclusionColorEffect->SetColor(ToD2DColor(options.luminosityColor));
 
     auto blendEffectInner = Make<BlendEffect>();
     blendEffectInner->SetBlendMode(D2D1_BLEND_MODE_EXCLUSION);
