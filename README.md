@@ -1,6 +1,19 @@
 # Win32Acrylic
 Using WinRT API to get standard Acrylic Blur or Mica WITHOUT Win2D and WinRT Projection Library, inspired by [Enabling Backdrop Blur](https://notes.yvt.jp/Desktop-Apps/Enabling-Backdrop-Blur/)
 
+## CMake package API
+
+This repository now provides a first CMake library target for `Windows.UI.Composition` consumers:
+
+```cmake
+find_package(Win32Acrylic CONFIG REQUIRED)
+target_link_libraries(MyApp PRIVATE Win32Acrylic::composition)
+```
+
+The first public API is `win32acrylic::CreateAcrylicBrush(compositor, options)`. It is intended for pure Win32 applications that host `Windows.UI.Xaml` with `DesktopWindowXamlSource` and attach the returned `CompositionBrush` to a XAML element via `ElementCompositionPreview::SetElementChildVisual`. Transparent overlay windows should set `options.backdropSource = win32acrylic::BackdropSource::HostBackdrop` and enable `DWMWA_USE_HOSTBACKDROPBRUSH` on the host `HWND`.
+
+See [docs/artifacts/composition_acrylic_api.md](docs/artifacts/composition_acrylic_api.md) for the interface contract and integration notes.
+
 This sample included two Acrylic Blur Recipes which are targeted for different version of Windows, and one Mica recipe.
 
 All of the recipes are originated from the repo [microsoft-ui-xaml](https://github.com/microsoft/microsoft-ui-xaml).	

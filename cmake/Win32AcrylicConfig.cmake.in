@@ -1,0 +1,7 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/Win32AcrylicTargets.cmake")
+
+if(TARGET Win32Acrylic::composition AND NOT TARGET Win32Acrylic::Win32Acrylic)
+    add_library(Win32Acrylic::Win32Acrylic ALIAS Win32Acrylic::composition)
+endif()

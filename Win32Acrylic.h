@@ -81,8 +81,25 @@ public:
 			D3D_FEATURE_LEVEL_9_1
 		};
 
-		ThrowIfFailed(
-			D3D11CreateDevice(
+		HRESULT hr = D3D11CreateDevice(
+			nullptr,
+			D3D_DRIVER_TYPE_HARDWARE,
+			nullptr,
+			creationFlags,
+			featureLevels,
+			ARRAYSIZE(featureLevels),
+			D3D11_SDK_VERSION,
+			&m_d3dDevice,
+			nullptr,
+			nullptr
+		);
+
+#ifdef _DEBUG
+		if (hr == DXGI_ERROR_SDK_COMPONENT_MISSING)
+		{
+			creationFlags &= ~D3D11_CREATE_DEVICE_DEBUG;
+
+			hr = D3D11CreateDevice(
 				nullptr,
 				D3D_DRIVER_TYPE_HARDWARE,
 				nullptr,
@@ -93,8 +110,11 @@ public:
 				&m_d3dDevice,
 				nullptr,
 				nullptr
-			)
-		);
+			);
+		}
+#endif
+
+		ThrowIfFailed(hr);
 
 		ThrowIfFailed(
 			m_d3dDevice.As(&m_dxgiDevice)
@@ -305,7 +325,7 @@ public:
 		// gaussian blur
 		auto blurEffect{Make<GaussianBlurEffect>()};
 		blurEffect->put_Name(HStringReference(L"Blur").Get());
-		blurEffect->SetBlurAmount(30.f);
+		blurEffect->SetBlurAmount(80.f);
 		blurEffect->SetBorderMode(D2D1_BORDER_MODE_HARD);
 		blurEffect->SetInput(CompositionEffectSource(HStringReference(L"Backdrop").Get()));
 
